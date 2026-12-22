@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
 """Fail if the public dataset leaks private inbox data.
 
-Checks data/jobs.json for: email addresses, the words recruiter/inbox/email, any recruiter
+Checks data/jobs.json for: email addresses, the words recruiter/inbox/gmail, any recruiter
 name or address found in the private raw email dump (if present), inbox refs, and any field
 outside the public schema. Exit code 1 on any finding.
+
+The bare words "email" / "e-mail" are allowed so a role such as "Email Marketing Engineer"
+does not fail the daily run. Actual addresses are still rejected by the email-address regex.
 Usage: privacy_check.py [data/jobs.json]
 """
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = json.load(open(os.path.join(HERE, 'rubric.json')))
 ALLOWED = {'id', 'title', 'company', 'location', 'remote', 'workplace', 'apply_url', 'source', 'source_url',
-           'posted_at', 'first_seen', 'last_seen', 'category', 'salary', 'employment_type', 'curated', 'status'}
+           'posted_at', 'first_seen', 'last_seen', 'category', 'salary', 'employment_type', 'curated', 'status',
+           'is_nyc', 'cities', 'country'}
 TOP_LEVEL = {'schema_version', 'generated_at', 'run_date', 'count', 'categories', 'jobs'}
 ALLOWED_SOURCES = {'marketingengineer.jobs', 'ats:ashby', 'ats:greenhouse', 'ats:lever', 'ats:workday', 'ats:rippling', 'company_site'}
 REVOPS = re.compile(R['hard_rules']['revops_title'], re.I)
 PME = re.compile(R['hard_rules']['product_marketing_engineer'], re.I)
+OPS_REVIEW = re.compile(R['hard_rules']['ops_review_title'], re.I)
+EMAIL_ADDR = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
 
 def inbox_identifiers():
     names, addrs = set(), set()
@@ -43,8 +49,8 @@ def main():
     jobs = d.get('jobs')
     if not isinstance(jobs, list): problems.append('jobs must be a list'); jobs = []
     if d.get('count') != len(jobs): problems.append('count does not match jobs length')
-    for e in re.findall(r'[\w.+-]+@[\w-]+\.[\w.]+', txt): problems.append('email address: ' + e)
-    for w in ['recruiter', 'inbox', 'e-mail', 'email', 'gmail']:
+    for e in EMAIL_ADDR.findall(txt): problems.append('email address: ' + e)
+    for w in ['recruiter', 'inbox', 'gmail']:
         if re.search(r'\b' + w + r'\b', low): problems.append('word present: ' + w)
     names, addrs = inbox_identifiers()
     for n in names:
@@ -58,6 +64,7 @@ def main():
         title = j.get('title') or ''
         if PME.search(title): problems.append(f"{j.get('id')}: Product Marketing Engineer in public data")
         if REVOPS.search(title): problems.append(f"{j.get('id')}: RevOps role in public data")
+        if OPS_REVIEW.search(title): problems.append(f"{j.get('id')}: Marketing Operations / GTM Strategy & Operations role in public data")
         if j.get('source') not in ALLOWED_SOURCES: problems.append(f"{j.get('id')}: unexpected source {j.get('source')!r}")
         if j.get('source') == 'recruiter_email': problems.append(f"{j.get('id')}: source names recruiter email")
     ids = [j['id'] for j in jobs]

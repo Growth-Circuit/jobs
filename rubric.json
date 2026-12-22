@@ -1,6 +1,6 @@
 {
  "model": "jev-1.16.0",
- "board_definition": "Growth Circuit's /jobs board lists good marketing engineering jobs for marketing engineers and builder-marketers: people who build the systems, agents, automations, data pipelines, experiments and AI-search (AEO/GEO) programs that run marketing and go-to-market. In scope: marketing engineering, growth engineering, GTM engineering, growth roles with a strong building/automation component, and technical AEO/GEO/organic-discovery roles. Out of scope: Product Marketing Engineer roles (in this market a chip/hardware product-marketing archetype), pure software engineering, quota-carrying sales, recruiting, generic content/brand/social/PR/events marketing, plain SEO analyst work, and agency strategy roles.",
+ "board_definition": "Growth Circuit's /jobs board lists good marketing engineering jobs for marketing engineers and builder-marketers: people who build the systems, agents, automations, data pipelines, experiments and AI-search (AEO/GEO) programs that run marketing and go-to-market. In scope: marketing engineering, growth engineering, GTM engineering, content engineering (content systems, automation, and AI content pipelines), growth roles with a strong building/automation component, and technical AEO/GEO/organic-discovery roles. Out of scope: Product Marketing Engineer roles (in this market a chip/hardware product-marketing archetype), pure software engineering, quota-carrying sales, recruiting, generic content/brand/social/PR/events marketing, plain SEO analyst work, and agency strategy roles. Marketing Operations and GTM Strategy & Operations titles stay in review until Nick decides.",
  "hard_rules": {
   "product_marketing_engineer": "product\\s+marketing\\s+engineer",
   "non_job": "talent (pool|network|community)|general application|expression of interest|future opportunit",
@@ -9,6 +9,7 @@
   "prefilter_engineering_needs": "market|growth|gtm|go[- ]to[- ]market|\\bseo\\b|\\baeo\\b|\\bgeo\\b|organic|demand|lifecycle|revenue|revops|web",
   "product_marketing_title": "product marketing (manager|lead|director)",
   "revops_title": "\\brev\\s?ops\\b|revenue\\s+op(eration)?s?\\b",
+  "ops_review_title": "marketing\\s+operations|gtm\\s+strategy\\s*(?:&|and)\\s*operations",
   "named_include_stuut_marketing_engineer": "^marketing engineer$"
  },
  "questions": {
@@ -63,6 +64,7 @@
     "marketing_engineering": "Marketing engineering: building agents, automations and data systems for a marketing team",
     "growth_engineering": "Growth engineering: experiments, web/product growth systems, growth loops, often code-heavy",
     "gtm_engineering": "GTM engineering or revenue systems: outbound automation, CRM/RevOps systems, GTM data and workflows",
+    "content_engineering": "Content engineering: building content systems, automation, or AI content pipelines rather than writing or editing content",
     "aeo_seo": "AI search / AEO / GEO / organic discovery / technical SEO growth roles",
     "growth_marketing": "Growth or demand marketing roles that are in scope but not primarily engineering",
     "other": "None of these"

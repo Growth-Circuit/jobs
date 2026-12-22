@@ -22,6 +22,14 @@ pip install -r requirements.txt
 
 Steps: `fetch_sources.py` -> `classify.py` -> `build_dataset.py` -> `privacy_check.py` -> `summarize.py`
 
+Quick checks that do not need `TYPESAFE_API_KEY`:
+
+```bash
+python3 test_privacy_check.py
+python3 test_build_dataset.py
+python3 privacy_check.py data/jobs.json
+```
+
 ## Sources
 
 1. **marketingengineer.jobs**: GET https://www.marketingengineer.jobs/api/jobs (the feed behind the board the Marketing Engineer Job Post bot reads). Every listing is a candidate and is marked curated.
@@ -32,7 +40,7 @@ Steps: `fetch_sources.py` -> `classify.py` -> `build_dataset.py` -> `privacy_che
 
 ## Classification
 
-Hard rules (code): Product Marketing Engineer (and Senior/Principal variants) -> skip; product marketing manager/lead titles -> skip; closed at the source -> skip; talent pools / general applications -> skip; RevOps / Revenue Operations titles -> skip (Nick, Dec 22 2026); Stuut `"Marketing Engineer"` -> include (Nick approved, Dec 22 2026).
+Hard rules (code): Product Marketing Engineer (and Senior/Principal variants) -> skip; product marketing manager/lead titles -> skip; closed at the source -> skip; talent pools / general applications -> skip; RevOps / Revenue Operations titles -> skip (Nick, Dec 22 2026); Stuut `"Marketing Engineer"` -> include (Nick approved, Dec 22 2026); titles matching `Marketing Operations` or `GTM Strategy & Operations` -> review (Nick has not decided to drop them; they stay off the public board and visible for a yes/no).
 
 Jev (`rubric.json`, model `jev-1.16.0`): scores `me_fit` and `builder_signal` (5 levels each); Nouls for `product_marketing_engineer`, `sales_or_recruiting`, `pure_engineering`, `closed_or_not_job`, `channel_execution`; Choice for category.
 
@@ -56,10 +64,10 @@ The website should read `data/jobs.json` from the default branch. Top-level obje
 | Field | Type | Notes |
 | --- | --- | --- |
 | `schema_version` | integer | Currently `1`. |
-| `generated_at` | string | UTC timestamp, `YYYY-MM-DDTHH:MM:SSZ`. |
-| `run_date` | string | Pipeline date, `YYYY-MM-DD`. |
+| `generated_at` | string | UTC timestamp, `YYYY-MM-DDTHH:MM:SSZ`. Left unchanged when the job set and meaningful fields did not change. |
+| `run_date` | string | Pipeline date, `YYYY-MM-DD`. Left unchanged on a no-op run. |
 | `count` | integer | Number of objects in `jobs`. |
-| `categories` | string[] | Board categories, in display order: `marketing_engineering`, `growth_engineering`, `gtm_engineering`, `aeo_seo`, `growth_marketing`. |
+| `categories` | string[] | Board categories, in display order: `marketing_engineering`, `growth_engineering`, `gtm_engineering`, `content_engineering`, `aeo_seo`, `growth_marketing`. |
 | `jobs` | object[] | Included roles only. Sorted by `posted_at` then `company`, newest first. |
 
 Each job object:
@@ -69,18 +77,21 @@ Each job object:
 | `id` | string | Stable id, `gcj_` plus a SHA-1 of normalized company + title. |
 | `title` | string | Role title. |
 | `company` | string | Company name. |
-| `location` | string or null | Source location string; not normalized across boards. |
-| `remote` | boolean | Whether the source marks the role remote. |
-| `workplace` | string or null | `remote`, `hybrid`, `onsite`, `on-site`, or null. |
+| `location` | string or null | Source location string. |
+| `is_nyc` | boolean | `true` when any parsed city is New York (`New York`, `New York City`, `NYC`, `New York, NY`, and similar). |
+| `cities` | string[] | Canonical city names in first-seen order. NYC aliases become `New York`. Empty when the location names no city. |
+| `country` | string, string[], or null | ISO 3166-1 alpha-2. A string when every parsed place shares one country (`"US"`, `"GB"`). A sorted array when locations span countries (`["GB", "US"]`). `null` when no country can be determined, including a bare `"Remote"`. |
+| `remote` | boolean | `true` only when `workplace` is `remote`. Hybrid roles are not remote. |
+| `workplace` | string or null | `remote`, `hybrid`, `onsite`, or null. Source values such as `on-site` are normalized to `onsite`. |
 | `apply_url` | string | Public posting URL. Tracking query params are stripped. |
 | `source` | string | Where the public posting lives: `marketingengineer.jobs`, `ats:ashby`, `ats:greenhouse`, `ats:lever`, `ats:workday`, `ats:rippling`, or `company_site`. Never indicates email. |
 | `source_url` | string or null | marketingengineer.jobs role page when `source` is `marketingengineer.jobs`; otherwise null. |
 | `posted_at` | string or null | `YYYY-MM-DD` when known. |
-| `first_seen` | string | First pipeline date this id appeared, `YYYY-MM-DD`. |
-| `last_seen` | string | Most recent pipeline date this id appeared, `YYYY-MM-DD`. |
+| `first_seen` | string | First pipeline date this id appeared, `YYYY-MM-DD`. Kept stable across runs. |
+| `last_seen` | string | Pipeline date of the last write that changed the public dataset, `YYYY-MM-DD`. |
 | `category` | string | One of the `categories` values, or `other` if Jev and the title fallback both miss. |
 | `salary` | object or null | `{ "min": number, "max": number, "currency": string, "period": string }` when known. `period` is usually `year`. |
-| `employment_type` | string or null | Source value, lowercased, e.g. `full_time` or `fulltime`. |
+| `employment_type` | string or null | `full_time`, `part_time`, `contract`, `internship`, or null. Source values such as `fulltime` are normalized to `full_time`. |
 | `curated` | boolean | `true` when the role is listed on marketingengineer.jobs. |
 | `status` | string | `live` when the posting was confirmed at the source; `listed_unverified` when the source check was unavailable. |
 
@@ -92,14 +103,17 @@ Example:
   "generated_at": "2026-12-22T10:19:36Z",
   "run_date": "2026-12-22",
   "count": 1,
-  "categories": ["marketing_engineering", "growth_engineering", "gtm_engineering", "aeo_seo", "growth_marketing"],
+  "categories": ["marketing_engineering", "growth_engineering", "gtm_engineering", "content_engineering", "aeo_seo", "growth_marketing"],
   "jobs": [{
     "id": "gcj_<sha1 of company+title>",
     "title": "Marketing Engineer",
     "company": "Stuut",
     "location": "New York, NY, US; San Francisco, US",
+    "is_nyc": true,
+    "cities": ["New York", "San Francisco"],
+    "country": "US",
     "remote": false,
-    "workplace": "on-site",
+    "workplace": "onsite",
     "apply_url": "https://jobs.ashbyhq.com/stuut-ai/ecaa4050-8296-4902-94d4-d7004540af3e/application",
     "source": "marketingengineer.jobs",
     "source_url": "https://marketingengineer.jobs/role/a8780add-4811-4d10-9267-dd5728aeba4f",
@@ -118,14 +132,19 @@ Example:
 ## Privacy
 
 - The public dataset never names where a role came from if it came by email. `source` says where the public posting lives.
-- `privacy_check.py` fails the run if `data/jobs.json` has an email address, the words recruiter/inbox/email, any sender name or address from the private raw email dump, unexpected fields, a missing `apply_url`, a Product Marketing Engineer title, or a RevOps title.
+- `privacy_check.py` fails the run if `data/jobs.json` has an email address, the words recruiter/inbox/gmail, any sender name or address from the private raw email dump, unexpected fields, a missing `apply_url`, a Product Marketing Engineer title, a RevOps title, or a Marketing Operations / GTM Strategy & Operations title.
+- The bare words `email` / `e-mail` are allowed, so a role such as `Email Marketing Engineer` does not fail the daily Action. Actual addresses are rejected by the email-address regex.
 - `private/`, `inbox/`, `_private_raw/`, `.cache/`, `.env`, and run files stay out of git.
 
 ## Scheduled runs
 
-`.github/workflows/update-jobs.yml` runs the pipeline every day around 06:00 Europe/London and on `workflow_dispatch`. It commits `data/jobs.json` back to the default branch only when that file changed. It never commits `private/`, `inbox/`, or run files.
+`.github/workflows/update-jobs.yml` runs the pipeline every day around 06:00 Europe/London and on `workflow_dispatch`. `build_dataset.py` rewrites `data/jobs.json` only when the job set or a meaningful job field changed. `generated_at`, `run_date`, and per-job `last_seen` are ignored in that comparison, so a no-op day does not create a commit. The workflow then commits `data/jobs.json` only when that file changed. It never commits `private/`, `inbox/`, or run files.
+
+When `data/jobs.json` was committed, the workflow tries to `workflow_dispatch` `Growth-Circuit/growth-circuit`'s `deploy-production.yml` on `main`. That call uses the repository secret `GROWTH_CIRCUIT_DISPATCH_TOKEN`, because the default `GITHUB_TOKEN` cannot dispatch a workflow in another repo. If the secret is absent, the step logs a skip and the jobs run still succeeds.
 
 The repo owner has to add a repository secret named `TYPESAFE_API_KEY` (Settings -> Secrets and variables -> Actions). Scheduled runs cannot score jobs without it.
+
+To let a jobs-dataset commit redeploy the site, add `GROWTH_CIRCUIT_DISPATCH_TOKEN`: a token that can dispatch workflows on `Growth-Circuit/growth-circuit` (fine-grained: Actions Read and write on that repo). This repo does not store that token.
 
 The workflow also needs permission to push to the default branch. If branch protection requires a pull request, or Actions is limited to read-only `GITHUB_TOKEN` permissions, the commit step will fail until that is allowed.
 
@@ -133,9 +152,10 @@ The workflow also needs permission to push to the default branch. If branch prot
 
 When `private/state.json` is missing, the pipeline seeds `first_seen` from the previous `data/jobs.json` so a fresh checkout does not reset every job to the current run date.
 
+Because `Growth-Circuit/jobs` is private, the growth-circuit site build needs either a read-only token for this repo or for this repo to be public. That choice is left to the repo owner.
+
 ## Known gaps
 
 - Workday boards can't be expanded or checked from this environment (captcha).
 - The inbox step is manual: the agent reads Gmail through the connector and updates `inbox/recruiter_roles.json`. A scheduled run needs that file refreshed, or it reuses the last one when the file is present.
-- Location strings are not normalized across sources.
-- The committed `data/jobs.json` is the Dec 22, 2026 run (26 included jobs). A full re-run needs `TYPESAFE_API_KEY`.
+- The committed `data/jobs.json` is the Dec 22, 2026 snapshot after enum, location, and review-rule cleanup (24 included jobs). A full re-run needs `TYPESAFE_API_KEY`.
