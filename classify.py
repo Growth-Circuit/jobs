@@ -2,7 +2,8 @@
 """Growth Circuit jobs classifier, modeled on Growth-Circuit/newsletter-events/classify.py.
 
   1. Code hard rules first (Product Marketing Engineer -> skip; RevOps titles -> skip;
-     Stuut Marketing Engineer -> include; closed at source -> skip; not-a-job postings -> skip).
+     Stuut Marketing Engineer -> include; closed at source -> skip; not-a-job postings -> skip;
+     Marketing Operations and GTM Strategy & Operations titles -> review).
   2. Jev (TypeSafe System One) scores role fit and builder signal, plus Nouls for
      Product Marketing Engineer, sales/recruiting, pure engineering and closed postings,
      and a Choice for the board category.
@@ -40,6 +41,8 @@ def hard_rules(c):
         return 'skip', 'hard skip: closed at the source'
     if re.search(r'^stuut\b', c.get('company') or '', re.I) and rx('named_include_stuut_marketing_engineer').search(title.strip()):
         return 'include', 'hard include: Stuut Marketing Engineer (Nick approved, Dec 22 2026)'
+    if rx('ops_review_title').search(title):
+        return 'review', 'hard review: Marketing Operations / GTM Strategy & Operations (Nick has not decided; keep off the public board)'
     return None
 
 def state(c):
@@ -96,6 +99,7 @@ def decide(c, resp):
 
 def title_category(t):
     t = (t or '').lower()
+    if re.search(r'content\s+engineer|content\s+engineering|content\s+systems|ai\s+content', t): return 'content_engineering'
     if re.search(r'gtm|go[- ]to[- ]market|revops|revenue op', t): return 'gtm_engineering'
     if re.search(r'marketing engineer', t): return 'marketing_engineering'
     if re.search(r'growth engineer', t): return 'growth_engineering'
