@@ -1,0 +1,87 @@
+{
+ "model": "jev-1.16.0",
+ "board_definition": "Growth Circuit's /jobs board lists good marketing engineering jobs for marketing engineers and builder-marketers: people who build the systems, agents, automations, data pipelines, experiments and AI-search (AEO/GEO) programs that run marketing and go-to-market. In scope: marketing engineering, growth engineering, GTM engineering, growth roles with a strong building/automation component, and technical AEO/GEO/organic-discovery roles. Out of scope: Product Marketing Engineer roles (in this market a chip/hardware product-marketing archetype), pure software engineering, quota-carrying sales, recruiting, generic content/brand/social/PR/events marketing, plain SEO analyst work, and agency strategy roles.",
+ "hard_rules": {
+  "product_marketing_engineer": "product\\s+marketing\\s+engineer",
+  "non_job": "talent (pool|network|community)|general application|expression of interest|future opportunit",
+  "prefilter_title": "growth|market|gtm|go[- ]to[- ]market|\\bseo\\b|\\baeo\\b|\\bgeo\\b|organic|demand|lifecycle|revops|revenue op|automation|creator|workflow",
+  "prefilter_exclude_title": "account executive|\\bAE\\b|\\bBDR\\b|\\bSDR\\b|sales development|business development rep|recruit|account manager|sales manager|customer success",
+  "prefilter_engineering_needs": "market|growth|gtm|go[- ]to[- ]market|\\bseo\\b|\\baeo\\b|\\bgeo\\b|organic|demand|lifecycle|revenue|revops|web",
+  "product_marketing_title": "product marketing (manager|lead|director)",
+  "revops_title": "\\brev\\s?ops\\b|revenue\\s+op(eration)?s?\\b",
+  "named_include_stuut_marketing_engineer": "^marketing engineer$"
+ },
+ "questions": {
+  "me_fit": {
+   "type": "score",
+   "instructions": "Rate how well `job` fits the Growth Circuit jobs board described in `board`. Judge the actual work in `job.description` and `job.responsibilities`, not just the title.",
+   "criteria": [
+    "Not a marketing, growth or GTM role at all, or a pure software engineering, sales, recruiting or chip/hardware role",
+    "A marketing, growth or GTM role that is conventional and non-technical (content, brand, events, campaign management, agency strategy, plain SEO)",
+    "A marketing or growth role with some technical, automation, data or AI-search elements, but building systems is not central",
+    "A growth, GTM or AI-search role where the person builds or automates a meaningful part of the work (experiments, pipelines, AI workflows, AEO/GEO programs)",
+    "A marketing engineering, growth engineering or GTM engineering role: the person builds agents, automations, data systems or AI-search systems that run marketing or GTM"
+   ]
+  },
+  "builder_signal": {
+   "type": "score",
+   "instructions": "Rate how much hands-on building `job` requires: writing code or scripts, building agents or automations (Clay, n8n, Zapier, LLM workflows), data pipelines, experimentation infrastructure, or technical web/AI-search systems.",
+   "criteria": [
+    "No building; strategy, writing, coordination or management only",
+    "Uses marketing tools as configured by others; little hands-on building",
+    "Some hands-on tooling, no-code automation or analytics",
+    "Regularly builds automations, workflows, experiments or technical systems",
+    "Core of the job is building systems, agents, pipelines or code"
+   ]
+  },
+  "product_marketing_engineer": {
+   "type": "noul",
+   "instructions": "Is `job` a Product Marketing Engineer role, or a chip, semiconductor or hardware product-marketing role dressed as engineering?"
+  },
+  "sales_or_recruiting": {
+   "type": "noul",
+   "instructions": "Is `job` mainly a quota-carrying sales role (account executive, SDR/BDR, account manager), a recruiting/talent role, or a customer support role?"
+  },
+  "pure_engineering": {
+   "type": "noul",
+   "instructions": "Is `job` a software, data or ML engineering role whose customers are product users or internal engineering teams, rather than a marketing or GTM team?"
+  },
+  "closed_or_not_job": {
+   "type": "noul",
+   "instructions": "Does `job` look like it is not a real open position, such as a talent pool, general application, or a posting that says it is closed?"
+  },
+  "channel_execution": {
+   "type": "noul",
+   "instructions": "Is `job` mainly hands-on execution of a marketing channel or program (paid media buying, campaign management, content, email, events, lifecycle messaging, sales enablement) rather than building the systems, automations, data or AI-search programs behind marketing?"
+  }
+ },
+ "category_question": {
+  "category": {
+   "type": "choice",
+   "instructions": "Which category on the Growth Circuit jobs board best describes `job`?",
+   "criteria": {
+    "marketing_engineering": "Marketing engineering: building agents, automations and data systems for a marketing team",
+    "growth_engineering": "Growth engineering: experiments, web/product growth systems, growth loops, often code-heavy",
+    "gtm_engineering": "GTM engineering or revenue systems: outbound automation, CRM/RevOps systems, GTM data and workflows",
+    "aeo_seo": "AI search / AEO / GEO / organic discovery / technical SEO growth roles",
+    "growth_marketing": "Growth or demand marketing roles that are in scope but not primarily engineering",
+    "other": "None of these"
+   }
+  }
+ },
+ "policy": {
+  "weights": {
+   "me_fit": 0.7,
+   "builder_signal": 0.3
+  },
+  "include_at": 0.62,
+  "include_me_fit_min": 0.6,
+  "skip_below": 0.42,
+  "me_fit_floor": 0.3,
+  "noul_skip_at": 0.7,
+  "min_confidence": 0.45,
+  "near_band": 0.08,
+  "curated_review_floor": 0.42,
+  "channel_review_at": 0.6
+ }
+}

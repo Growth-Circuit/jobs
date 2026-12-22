@@ -1,0 +1,11 @@
+.env
+.env.*
+*.key
+__pycache__/
+*.pyc
+.cache/
+private/
+inbox/
+_private_raw/
+_ref/
+runs/
