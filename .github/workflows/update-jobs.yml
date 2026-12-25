@@ -2,9 +2,8 @@ name: Update jobs dataset
 
 on:
   schedule:
-    # 05:00 UTC is 06:00 during British Summer Time; 06:00 UTC is 06:00 during GMT.
-    - cron: '0 5 * * *'
-    - cron: '0 6 * * *'
+    # GitHub can start this hours late, so aim early and always run.
+    - cron: '17 1 * * *'
   workflow_dispatch:
 
 permissions:
@@ -18,61 +17,25 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - name: Keep scheduled runs near 06:00 Europe/London
-        id: gate
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          SCHEDULE: ${{ github.event.schedule }}
-        run: |
-          if [ "$EVENT_NAME" != "schedule" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          offset=$(TZ=Europe/London date +%z)
-          hour=$(TZ=Europe/London date +%H)
-          echo "London offset=$offset hour=$hour schedule=$SCHEDULE"
-          if [ "$SCHEDULE" = "0 5 * * *" ] && [ "$offset" != "+0100" ]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping 05:00 UTC cron outside British Summer Time."
-            exit 0
-          fi
-          if [ "$SCHEDULE" = "0 6 * * *" ] && [ "$offset" != "+0000" ]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping 06:00 UTC cron during British Summer Time."
-            exit 0
-          fi
-          # Allow GitHub's usual schedule delay without running twice the same morning.
-          if [ "$hour" -lt 6 ] || [ "$hour" -gt 8 ]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Outside the 06:00-08:59 Europe/London window."
-            exit 0
-          fi
-          echo "run=true" >> "$GITHUB_OUTPUT"
-
       - name: Check out the default branch
-        if: steps.gate.outputs.run == 'true'
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
 
       - name: Set up Python
-        if: steps.gate.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install dependencies
-        if: steps.gate.outputs.run == 'true'
         run: pip install -r requirements.txt
 
       - name: Run privacy and dataset checks
-        if: steps.gate.outputs.run == 'true'
         run: |
           python3 test_privacy_check.py
           python3 test_build_dataset.py
 
       - name: Run the jobs pipeline
-        if: steps.gate.outputs.run == 'true'
         env:
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
         run: |
@@ -85,7 +48,6 @@ jobs:
 
       - name: Commit data/jobs.json when it changed
         id: commit
-        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -100,7 +62,7 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Trigger growth-circuit production deploy
-        if: steps.gate.outputs.run == 'true' && steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.changed == 'true'
         env:
           DISPATCH_TOKEN: ${{ secrets.GROWTH_CIRCUIT_DISPATCH_TOKEN }}
         run: |
