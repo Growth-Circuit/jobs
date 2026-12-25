@@ -138,7 +138,7 @@ Example:
 
 ## Scheduled runs
 
-`.github/workflows/update-jobs.yml` runs the pipeline every day around 06:00 Europe/London and on `workflow_dispatch`. `build_dataset.py` rewrites `data/jobs.json` only when the job set or a meaningful job field changed. `generated_at`, `run_date`, and per-job `last_seen` are ignored in that comparison, so a no-op day does not create a commit. The workflow then commits `data/jobs.json` only when that file changed. It never commits `private/`, `inbox/`, or run files.
+`.github/workflows/update-jobs.yml` runs the pipeline once a day and on `workflow_dispatch`. It is set for 01:17 UTC, and GitHub often starts it hours later. `build_dataset.py` rewrites `data/jobs.json` only when the job set or a meaningful job field changed. `generated_at`, `run_date`, and per-job `last_seen` are ignored in that comparison, so a no-op day does not create a commit. The workflow then commits `data/jobs.json` only when that file changed. It never commits `private/`, `inbox/`, or run files.
 
 When `data/jobs.json` was committed, the workflow tries to `workflow_dispatch` `Growth-Circuit/growth-circuit`'s `deploy-production.yml` on `main`. That call uses the repository secret `GROWTH_CIRCUIT_DISPATCH_TOKEN`, because the default `GITHUB_TOKEN` cannot dispatch a workflow in another repo. If the secret is absent, the step logs a skip and the jobs run still succeeds.
 

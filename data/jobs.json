@@ -298,8 +298,8 @@
    "last_seen": "2026-12-22",
    "category": "marketing_engineering",
    "salary": {
-    "min": 149250,
-    "max": 155250,
+    "min": 90000,
+    "max": 155000,
     "currency": "USD",
     "period": "year"
    },
@@ -564,8 +564,8 @@
    "last_seen": "2026-12-22",
    "category": "growth_engineering",
    "salary": {
-    "min": 166000,
-    "max": 386000,
+    "min": 115000,
+    "max": 449000,
     "currency": "USD",
     "period": "year"
    },
