@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 R = json.load(open(os.path.join(HERE, 'rubric.json')))
 ALLOWED = {'id', 'title', 'company', 'location', 'remote', 'workplace', 'apply_url', 'source', 'source_url',
            'posted_at', 'first_seen', 'last_seen', 'category', 'salary', 'employment_type', 'curated', 'status',
-           'is_nyc', 'cities', 'country'}
+           'is_nyc', 'cities', 'country', 'places'}
 TOP_LEVEL = {'schema_version', 'generated_at', 'run_date', 'count', 'categories', 'jobs'}
 ALLOWED_SOURCES = {'marketingengineer.jobs', 'ats:ashby', 'ats:greenhouse', 'ats:lever', 'ats:workday', 'ats:rippling', 'company_site'}
 REVOPS = re.compile(R['hard_rules']['revops_title'], re.I)

@@ -83,6 +83,7 @@ Each job object:
 | `is_nyc` | boolean | `true` when any parsed city is New York (`New York`, `New York City`, `NYC`, `New York, NY`, and similar). |
 | `cities` | string[] | Canonical city names in first-seen order. NYC aliases become `New York`. Empty when the location names no city. |
 | `country` | string, string[], or null | ISO 3166-1 alpha-2. A string when every parsed place shares one country (`"US"`, `"GB"`). A sorted array when locations span countries (`["GB", "US"]`). `null` when no country can be determined, including a bare `"Remote"`. |
+| `places` | object[] | Each location as `{ "city": string or null, "country": string or null }`, in source order. Use this to pair a city with its country. |
 | `remote` | boolean | `true` only when `workplace` is `remote`. Hybrid roles are not remote. |
 | `workplace` | string or null | `remote`, `hybrid`, `onsite`, or null. Source values such as `on-site` are normalized to `onsite`. |
 | `apply_url` | string | Public posting URL. Tracking query params are stripped. |
@@ -114,6 +115,7 @@ Example:
     "is_nyc": true,
     "cities": ["New York", "San Francisco"],
     "country": "US",
+    "places": [{"city": "New York", "country": "US"}, {"city": "San Francisco", "country": "US"}],
     "remote": false,
     "workplace": "onsite",
     "apply_url": "https://jobs.ashbyhq.com/stuut-ai/ecaa4050-8296-4902-94d4-d7004540af3e/application",
