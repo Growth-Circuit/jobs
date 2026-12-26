@@ -34,6 +34,7 @@ jobs:
         run: |
           python3 test_privacy_check.py
           python3 test_build_dataset.py
+          python3 test_keep_listed.py
 
       - name: Run the jobs pipeline
         env:

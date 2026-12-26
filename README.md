@@ -46,6 +46,8 @@ Jev (`rubric.json`, model `jev-1.16.0`): scores `me_fit` and `builder_signal` (5
 
 Policy (code): composite = 0.7 `me_fit` + 0.3 `builder_signal`. Include at composite >= 0.62 with `me_fit` >= 0.6. Skip below 0.42 or `me_fit` < 0.3. Otherwise review. A skip-flag Noul >= 0.7 skips. An include whose `channel_execution` Noul is >= 0.6 goes to review.
 
+Jobs already on the board: a job that is still open stays when Jev puts it in review, because scores near a cutoff move between runs. Clear skips and closed jobs still come off. The ATS boards of listed jobs are checked every run, with or without an inbox file.
+
 Overrides: no public apply link -> never public (review at most, flagged). Curated board listings that Jev would skip -> review. Unverified non-curated listings that would be included -> review.
 
 ## Outputs

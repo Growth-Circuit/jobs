@@ -2,7 +2,7 @@
  "schema_version": 1,
  "generated_at": "2026-12-26T00:28:59Z",
  "run_date": "2026-12-26",
- "count": 21,
+ "count": 23,
  "categories": [
   "marketing_engineering",
   "growth_engineering",
@@ -341,6 +341,30 @@
    ]
   },
   {
+   "id": "gcj_34ac9dde1668",
+   "title": "Growth Engineer",
+   "company": "Lovable",
+   "location": "London",
+   "remote": false,
+   "workplace": "hybrid",
+   "apply_url": "https://jobs.ashbyhq.com/lovable/bd6cb2a8-85c4-4650-94a6-94bf780713e8",
+   "source": "ats:ashby",
+   "source_url": null,
+   "posted_at": "2026-10-07",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
+   "category": "growth_engineering",
+   "salary": null,
+   "employment_type": "full_time",
+   "curated": false,
+   "status": "live",
+   "is_nyc": false,
+   "cities": [
+    "London"
+   ],
+   "country": "GB"
+  },
+  {
    "id": "gcj_741d6b0e36ba",
    "title": "Member of Technical Staff, Applied AI (Marketing)",
    "company": "Lovable",
@@ -390,6 +414,35 @@
    "cities": [
     "New York",
     "San Francisco"
+   ],
+   "country": "US"
+  },
+  {
+   "id": "gcj_95252fdc286f",
+   "title": "GTM Engineer",
+   "company": "DualEntry",
+   "location": "New York City",
+   "remote": false,
+   "workplace": "onsite",
+   "apply_url": "https://jobs.ashbyhq.com/dualentry/e6146a1a-ca77-478f-8376-9fa92611997a",
+   "source": "ats:ashby",
+   "source_url": null,
+   "posted_at": "2026-09-29",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
+   "category": "gtm_engineering",
+   "salary": {
+    "min": 135000,
+    "max": 200000,
+    "currency": "USD",
+    "period": "year"
+   },
+   "employment_type": "full_time",
+   "curated": false,
+   "status": "live",
+   "is_nyc": true,
+   "cities": [
+    "New York"
    ],
    "country": "US"
   },
