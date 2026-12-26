@@ -12,6 +12,7 @@ Public rows are normalized before write:
   is_nyc           true when any parsed city is New York
   cities           canonical city names, first-seen order
   country          ISO 3166-1 alpha-2 string if one country, sorted array if several, else null
+  places           each parsed location as {city, country}, so a city keeps its own country
 
 data/jobs.json is rewritten only when the job set or a meaningful field changed.
 generated_at, run_date, and per-job last_seen are ignored in that comparison so a no-op
@@ -31,7 +32,7 @@ CATEGORIES = ['marketing_engineering', 'growth_engineering', 'gtm_engineering',
 
 PUBLIC_FIELDS = ['id', 'title', 'company', 'location', 'remote', 'workplace', 'apply_url', 'source',
                  'source_url', 'posted_at', 'first_seen', 'last_seen', 'category', 'salary',
-                 'employment_type', 'curated', 'status', 'is_nyc', 'cities', 'country']
+                 'employment_type', 'curated', 'status', 'is_nyc', 'cities', 'country', 'places']
 
 WORKPLACE_MAP = {
     'remote': 'remote',
@@ -205,16 +206,10 @@ def _infer_country(tokens, city):
         return CITY_COUNTRY.get(city)
     return None
 
-def parse_location(location):
-    """Return (cities, country, is_nyc) from a raw location string.
-
-    country is an ISO alpha-2 string when every parsed place shares one country,
-    a sorted list of ISO codes when locations span countries, or null when unknown.
-    """
-    cities = []
-    countries = []
-    if not location:
-        return cities, None, False
+def parse_places(location):
+    """Return [{'city', 'country'}] in source order. Either value can be null, never both."""
+    places = []
+    if not location: return places
     for raw_part in re.split(r'[;|]', str(location)):
         part = re.sub(r'^\s*(remote|hybrid|onsite|on-site)\s*[-:]\s*', '', raw_part, flags=re.I).strip()
         part = re.sub(r'\s*\((remote|hybrid|onsite|on-site)\)\s*', '', part, flags=re.I).strip()
@@ -223,9 +218,20 @@ def parse_location(location):
         if not tokens: continue
         city = _canonical_city(tokens[0])
         country = _infer_country(tokens, city)
-        if city and city not in cities: cities.append(city)
         if not country and city: country = CITY_COUNTRY.get(city)
-        if country and country not in countries: countries.append(country)
+        place = {'city': city, 'country': country}
+        if (city or country) and place not in places: places.append(place)
+    return places
+
+def parse_location(location):
+    """Return (cities, country, is_nyc) from a raw location string.
+
+    country is an ISO alpha-2 string when every parsed place shares one country,
+    a sorted list of ISO codes when locations span countries, or null when unknown.
+    """
+    places = parse_places(location)
+    cities = list(dict.fromkeys(p['city'] for p in places if p['city']))
+    countries = list(dict.fromkeys(p['country'] for p in places if p['country']))
     if len(countries) == 1: country_out = countries[0]
     elif len(countries) > 1: country_out = sorted(countries)
     else: country_out = None
@@ -241,6 +247,7 @@ def normalize_public_job(row):
     out['is_nyc'] = is_nyc
     out['cities'] = cities
     out['country'] = country
+    out['places'] = parse_places(row.get('location'))
     return out
 
 def job_fingerprint(job):

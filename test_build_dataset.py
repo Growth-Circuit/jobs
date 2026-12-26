@@ -5,6 +5,7 @@ import json, os, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from build_dataset import (
+    parse_places,
     normalize_employment_type, normalize_public_job, normalize_workplace,
     parse_location, public_dataset_unchanged, write_public_dataset,
 )
@@ -46,6 +47,15 @@ check(is_nyc is True, 'multi-city NYC')
 
 cities, country, is_nyc = parse_location('San Mateo, California; Remote - United States; Remote - Canada')
 check(cities == ['San Mateo'] and country == ['CA', 'US'] and is_nyc is False, f'San Mateo/US/CA: {cities} {country}')
+
+check(parse_places('New York, NY, US; San Francisco, US; London, GB') == [
+    {'city': 'New York', 'country': 'US'}, {'city': 'San Francisco', 'country': 'US'}, {'city': 'London', 'country': 'GB'},
+], 'each city keeps its own country')
+check(parse_places('San Mateo, California; Remote - United States; Remote - Canada') == [
+    {'city': 'San Mateo', 'country': 'US'}, {'city': None, 'country': 'US'}, {'city': None, 'country': 'CA'},
+], 'remote countries have no city')
+check(parse_places('Stockholm; London') == [{'city': 'Stockholm', 'country': 'SE'}, {'city': 'London', 'country': 'GB'}], 'bare cities')
+check(parse_places('Remote') == [], 'bare Remote has no places')
 
 cities, country, is_nyc = parse_location('Remote')
 check(cities == [] and country is None and is_nyc is False, 'bare Remote has no city/country')

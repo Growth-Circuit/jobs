@@ -34,7 +34,13 @@
    "cities": [
     "New York"
    ],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_8607414082c8",
@@ -58,7 +64,13 @@
    "cities": [
     "London"
    ],
-   "country": "GB"
+   "country": "GB",
+   "places": [
+    {
+     "city": "London",
+     "country": "GB"
+    }
+   ]
   },
   {
    "id": "gcj_117c6f151f6a",
@@ -82,7 +94,13 @@
    "cities": [
     "London"
    ],
-   "country": "GB"
+   "country": "GB",
+   "places": [
+    {
+     "city": "London",
+     "country": "GB"
+    }
+   ]
   },
   {
    "id": "gcj_778c2ff83770",
@@ -109,7 +127,13 @@
    "status": "live",
    "is_nyc": false,
    "cities": [],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": null,
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_3bd136e6e60d",
@@ -136,7 +160,13 @@
    "status": "live",
    "is_nyc": false,
    "cities": [],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": null,
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_f7603599b054",
@@ -165,7 +195,13 @@
    "cities": [
     "New York"
    ],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_1253bd38e0f2",
@@ -192,7 +228,8 @@
    "status": "live",
    "is_nyc": false,
    "cities": [],
-   "country": null
+   "country": null,
+   "places": []
   },
   {
    "id": "gcj_91c3ee834fd4",
@@ -222,7 +259,17 @@
     "New York",
     "San Francisco"
    ],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    },
+    {
+     "city": "San Francisco",
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_e48bbaa3a9ef",
@@ -251,7 +298,13 @@
    "cities": [
     "New York"
    ],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_cd556117a0fc",
@@ -275,7 +328,13 @@
    "cities": [
     "Tempe"
    ],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": "Tempe",
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_cf337b781d39",
@@ -299,7 +358,13 @@
    "cities": [
     "New York"
    ],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_53b1248b4fa8",
@@ -333,6 +398,20 @@
    "country": [
     "GB",
     "US"
+   ],
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    },
+    {
+     "city": "San Francisco",
+     "country": "US"
+    },
+    {
+     "city": "London",
+     "country": "GB"
+    }
    ]
   },
   {
@@ -362,6 +441,20 @@
    "country": [
     "GB",
     "US"
+   ],
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    },
+    {
+     "city": "San Francisco",
+     "country": "US"
+    },
+    {
+     "city": "London",
+     "country": "GB"
+    }
    ]
   },
   {
@@ -386,7 +479,13 @@
    "cities": [
     "London"
    ],
-   "country": "GB"
+   "country": "GB",
+   "places": [
+    {
+     "city": "London",
+     "country": "GB"
+    }
+   ]
   },
   {
    "id": "gcj_741d6b0e36ba",
@@ -414,6 +513,16 @@
    "country": [
     "GB",
     "SE"
+   ],
+   "places": [
+    {
+     "city": "Stockholm",
+     "country": "SE"
+    },
+    {
+     "city": "London",
+     "country": "GB"
+    }
    ]
   },
   {
@@ -439,7 +548,17 @@
     "New York",
     "San Francisco"
    ],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    },
+    {
+     "city": "San Francisco",
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_95252fdc286f",
@@ -468,7 +587,13 @@
    "cities": [
     "New York"
    ],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_4d15139d3fbb",
@@ -492,7 +617,13 @@
    "cities": [
     "New York"
    ],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_c3b24ca1a7c1",
@@ -514,7 +645,13 @@
    "status": "live",
    "is_nyc": false,
    "cities": [],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": null,
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_8643de21c69d",
@@ -538,7 +675,13 @@
    "cities": [
     "Mumbai"
    ],
-   "country": "IN"
+   "country": "IN",
+   "places": [
+    {
+     "city": "Mumbai",
+     "country": "IN"
+    }
+   ]
   },
   {
    "id": "gcj_c50c0becab69",
@@ -570,6 +713,20 @@
    "country": [
     "CA",
     "US"
+   ],
+   "places": [
+    {
+     "city": "San Mateo",
+     "country": "US"
+    },
+    {
+     "city": null,
+     "country": "US"
+    },
+    {
+     "city": null,
+     "country": "CA"
+    }
    ]
   },
   {
@@ -599,7 +756,13 @@
    "cities": [
     "New York"
    ],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_daa031e0a32e",
@@ -628,7 +791,13 @@
    "cities": [
     "New York"
    ],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    }
+   ]
   },
   {
    "id": "gcj_2626d2ab0044",
@@ -657,7 +826,13 @@
    "cities": [
     "New York"
    ],
-   "country": "US"
+   "country": "US",
+   "places": [
+    {
+     "city": "New York",
+     "country": "US"
+    }
+   ]
   }
  ]
 }
