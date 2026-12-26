@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-22T10:19:36Z",
- "run_date": "2026-12-22",
- "count": 24,
+ "generated_at": "2026-12-26T00:28:59Z",
+ "run_date": "2026-12-26",
+ "count": 21,
  "categories": [
   "marketing_engineering",
   "growth_engineering",
@@ -12,6 +12,30 @@
   "growth_marketing"
  ],
  "jobs": [
+  {
+   "id": "gcj_2171090b6966",
+   "title": "Member of Technical Staff, Analytics Engineer, Marketing",
+   "company": "Profound",
+   "location": "New York, New York",
+   "remote": false,
+   "workplace": "onsite",
+   "apply_url": "https://jobs.ashbyhq.com/Profound/90ce74e3-90f7-46a8-a997-062d8d23954b",
+   "source": "ats:ashby",
+   "source_url": null,
+   "posted_at": "2026-12-22",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "category": "marketing_engineering",
+   "salary": null,
+   "employment_type": "full_time",
+   "curated": false,
+   "status": "live",
+   "is_nyc": true,
+   "cities": [
+    "New York"
+   ],
+   "country": "US"
+  },
   {
    "id": "gcj_8607414082c8",
    "title": "Marketing Growth Engineer",
@@ -24,7 +48,7 @@
    "source_url": "https://marketingengineer.jobs/role/a5ec6c6d-eb18-4882-a812-fd6a224537c5",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": null,
    "employment_type": "full_time",
@@ -48,7 +72,7 @@
    "source_url": null,
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "aeo_seo",
    "salary": null,
    "employment_type": "full_time",
@@ -72,7 +96,7 @@
    "source_url": null,
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": {
     "min": 150000,
@@ -99,7 +123,7 @@
    "source_url": null,
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "gtm_engineering",
    "salary": {
     "min": 150000,
@@ -126,7 +150,7 @@
    "source_url": null,
    "posted_at": "2026-12-16",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "gtm_engineering",
    "salary": {
     "min": 200000,
@@ -144,36 +168,6 @@
    "country": "US"
   },
   {
-   "id": "gcj_fb1452eddafb",
-   "title": "Sr. SEO/AEO Manager",
-   "company": "Gong",
-   "location": "New York, NY, US; San Francisco, US",
-   "remote": false,
-   "workplace": "hybrid",
-   "apply_url": "https://job-boards.greenhouse.io/gongio/jobs/4702902006",
-   "source": "marketingengineer.jobs",
-   "source_url": "https://marketingengineer.jobs/role/e0d47202-a857-40e7-946d-a34b74cdaad9",
-   "posted_at": "2026-12-08",
-   "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
-   "category": "aeo_seo",
-   "salary": {
-    "min": 150000,
-    "max": 210000,
-    "currency": "USD",
-    "period": "year"
-   },
-   "employment_type": "full_time",
-   "curated": true,
-   "status": "live",
-   "is_nyc": true,
-   "cities": [
-    "New York",
-    "San Francisco"
-   ],
-   "country": "US"
-  },
-  {
    "id": "gcj_1253bd38e0f2",
    "title": "Senior GTM Data Engineer",
    "company": "Spring Health",
@@ -185,7 +179,7 @@
    "source_url": null,
    "posted_at": "2026-11-20",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "gtm_engineering",
    "salary": {
     "min": 159100,
@@ -212,7 +206,7 @@
    "source_url": "https://marketingengineer.jobs/role/a8780add-4811-4d10-9267-dd5728aeba4f",
    "posted_at": "2026-11-19",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": {
     "min": 110000,
@@ -242,7 +236,7 @@
    "source_url": "https://marketingengineer.jobs/role/a8a184ce-8214-42fa-975d-33b8b90b859a",
    "posted_at": "2026-11-13",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": {
     "min": 130000,
@@ -271,7 +265,7 @@
    "source_url": "https://marketingengineer.jobs/role/41253160-5dcb-4af9-bf5a-1b9ba185ac94",
    "posted_at": "2026-11-13",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": null,
    "employment_type": "full_time",
@@ -295,7 +289,7 @@
    "source_url": "https://marketingengineer.jobs/role/711153f9-9fc3-45b6-9c34-56fbbed1a924",
    "posted_at": "2026-10-08",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": {
     "min": 90000,
@@ -329,7 +323,7 @@
    "source_url": null,
    "posted_at": "2026-10-08",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": null,
    "employment_type": "full_time",
@@ -347,30 +341,6 @@
    ]
   },
   {
-   "id": "gcj_34ac9dde1668",
-   "title": "Growth Engineer",
-   "company": "Lovable",
-   "location": "London",
-   "remote": false,
-   "workplace": "hybrid",
-   "apply_url": "https://jobs.ashbyhq.com/lovable/bd6cb2a8-85c4-4650-94a6-94bf780713e8",
-   "source": "ats:ashby",
-   "source_url": null,
-   "posted_at": "2026-10-07",
-   "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
-   "category": "growth_engineering",
-   "salary": null,
-   "employment_type": "full_time",
-   "curated": false,
-   "status": "live",
-   "is_nyc": false,
-   "cities": [
-    "London"
-   ],
-   "country": "GB"
-  },
-  {
    "id": "gcj_741d6b0e36ba",
    "title": "Member of Technical Staff, Applied AI (Marketing)",
    "company": "Lovable",
@@ -382,7 +352,7 @@
    "source_url": null,
    "posted_at": "2026-10-05",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": null,
    "employment_type": "full_time",
@@ -410,7 +380,7 @@
    "source_url": null,
    "posted_at": "2026-10-01",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": null,
    "employment_type": "full_time",
@@ -420,62 +390,6 @@
    "cities": [
     "New York",
     "San Francisco"
-   ],
-   "country": "US"
-  },
-  {
-   "id": "gcj_646541202c02",
-   "title": "AEO & GEO Lead",
-   "company": "Spring Health",
-   "location": "US",
-   "remote": true,
-   "workplace": "remote",
-   "apply_url": "https://jobs.ashbyhq.com/deaa6ad2-d184-436b-b69e-17f761da1d94/38b32a57-3303-4086-aece-c48b4fdc23a4/application",
-   "source": "marketingengineer.jobs",
-   "source_url": "https://marketingengineer.jobs/role/9041a75d-0935-4f6b-865a-98dd368020a7",
-   "posted_at": "2026-09-29",
-   "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
-   "category": "aeo_seo",
-   "salary": {
-    "min": 153500,
-    "max": 177000,
-    "currency": "USD",
-    "period": "year"
-   },
-   "employment_type": "full_time",
-   "curated": true,
-   "status": "live",
-   "is_nyc": false,
-   "cities": [],
-   "country": "US"
-  },
-  {
-   "id": "gcj_95252fdc286f",
-   "title": "GTM Engineer",
-   "company": "DualEntry",
-   "location": "New York City",
-   "remote": false,
-   "workplace": "onsite",
-   "apply_url": "https://jobs.ashbyhq.com/dualentry/e6146a1a-ca77-478f-8376-9fa92611997a",
-   "source": "ats:ashby",
-   "source_url": null,
-   "posted_at": "2026-09-29",
-   "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
-   "category": "gtm_engineering",
-   "salary": {
-    "min": 135000,
-    "max": 200000,
-    "currency": "USD",
-    "period": "year"
-   },
-   "employment_type": "full_time",
-   "curated": false,
-   "status": "live",
-   "is_nyc": true,
-   "cities": [
-    "New York"
    ],
    "country": "US"
   },
@@ -491,7 +405,7 @@
    "source_url": "https://marketingengineer.jobs/role/3896272a-61d7-4c8d-95a6-b5510a01c418",
    "posted_at": "2026-09-14",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": null,
    "employment_type": "full_time",
@@ -515,7 +429,7 @@
    "source_url": "https://marketingengineer.jobs/role/ea84c4f4-9525-4010-8614-89396487175e",
    "posted_at": "2026-08-10",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": null,
    "employment_type": "full_time",
@@ -537,7 +451,7 @@
    "source_url": "https://marketingengineer.jobs/role/32203edb-2add-46f2-b5f5-8991fa757006",
    "posted_at": "2026-06-05",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": null,
    "employment_type": "full_time",
@@ -561,7 +475,7 @@
    "source_url": null,
    "posted_at": "2026-05-26",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "growth_engineering",
    "salary": {
     "min": 115000,
@@ -593,7 +507,7 @@
    "source_url": "https://marketingengineer.jobs/role/49df750f-5534-42b8-8bcd-921e131b1e0b",
    "posted_at": "2026-05-10",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "marketing_engineering",
    "salary": {
     "min": 135000,
@@ -622,7 +536,7 @@
    "source_url": null,
    "posted_at": "2026-03-31",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "gtm_engineering",
    "salary": {
     "min": 130000,
@@ -651,7 +565,7 @@
    "source_url": null,
    "posted_at": "2026-01-15",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
    "category": "gtm_engineering",
    "salary": {
     "min": 130000,
