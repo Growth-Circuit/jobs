@@ -192,6 +192,16 @@ def salary_from_text(t):
     if len(nums) >= 2: return {'min': int(min(nums[:2])), 'max': int(max(nums[:2])), 'currency': 'USD' if '$' in t else None, 'period': 'year'}
     return None
 
+def published_boards(path):
+    """ATS boards behind the jobs already on the public board, as {(ats, board): company}."""
+    if not os.path.exists(path): return {}
+    out = {}
+    for j in json.load(open(path)).get('jobs') or []:
+        det = detect_ats(j.get('apply_url'))
+        if det and det['ats'] in ('ashby', 'greenhouse', 'lever') and det.get('board'):
+            out.setdefault((det['ats'], det['board']), j.get('company'))
+    return out
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--date', default=datetime.date.today().isoformat())
@@ -263,6 +273,11 @@ def main():
         det = hint if isinstance(hint, dict) else detect_ats(e.get('public_apply_url'))
         if det and det.get('ats') in ('ashby', 'greenhouse', 'lever') and det.get('board'):
             ats_boards.setdefault((det['ats'], det['board']), e.get('company'))
+
+    # Scheduled runs have no inbox file, so also check the boards of jobs we already list.
+    seen = {(a, b.lower()) for a, b in ats_boards}
+    for (ats, b), co in published_boards(os.path.join(HERE, 'data', 'jobs.json')).items():
+        if (ats, b.lower()) not in seen: ats_boards[(ats, b)] = co
 
     ats_counts = {}
     for (ats, b), co in sorted(ats_boards.items()):

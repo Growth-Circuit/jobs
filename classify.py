@@ -22,6 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = json.load(open(os.path.join(HERE, 'rubric.json')))
 API = 'https://api.typesafe.ai/v1/systemone'
+PUBLIC = os.path.join(HERE, 'data', 'jobs.json')
 CACHE = os.path.join(HERE, '.cache', 'jev_cache.json')
 
 def rx(key): return re.compile(R['hard_rules'][key], re.I)
@@ -119,6 +120,16 @@ def post_rules(c, d, why):
         why = why + '; curated board listing, source check unavailable'
     return d, why
 
+def published_ids(path=PUBLIC):
+    if not os.path.exists(path): return set()
+    return {j['id'] for j in json.load(open(path)).get('jobs') or []}
+
+def keep_listed(c, d, why, listed):
+    """Jev's answers move a little between runs. A borderline score doesn't take down a job that is still open."""
+    if d == 'review' and c.get('id') in listed and (c.get('verification') or {}).get('status') in ('live', 'reposted'):
+        return 'include', why + '; already on the board and still open'
+    return d, why
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('inp'); ap.add_argument('out')
     ap.add_argument('--workers', type=int, default=6); ap.add_argument('--no-cache', action='store_true')
@@ -132,6 +143,7 @@ def main():
             cache = json.load(open(CACHE))
         except json.JSONDecodeError:
             cache = {}
+    listed = published_ids()
     out = []; todo = []
     for c in cands:
         hr = hard_rules(c)
@@ -155,6 +167,7 @@ def main():
         except (KeyError, TypeError, ZeroDivisionError) as e:
             d, why = post_rules(c, 'review', 'jev error: malformed response (' + type(e).__name__ + ')')
             out.append({**c, 'decision': d, 'reason': why, 'stage': 'jev', 'category': title_category(c.get('title'))}); continue
+        d, why = keep_listed(c, d, why, listed)
         d2, why2 = post_rules(c, d, why)
         out.append({**c, 'decision': d2, 'reason': why2, 'jev_decision': d, 'composite': comp, 'scores': sc, 'nouls': nouls,
                     'category': cat if cat and cat != 'other' else title_category(c.get('title')),
