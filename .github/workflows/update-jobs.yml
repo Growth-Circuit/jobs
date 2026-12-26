@@ -63,12 +63,12 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Trigger growth-circuit production deploy
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         env:
-          DISPATCH_TOKEN: ${{ secrets.GROWTH_CIRCUIT_DISPATCH_TOKEN }}
+          DISPATCH_TOKEN: ${{ secrets.GROWTH_CIRCUIT_DISPATCH_TOKEN2 }}
         run: |
           if [ -z "${DISPATCH_TOKEN}" ]; then
-            echo "GROWTH_CIRCUIT_DISPATCH_TOKEN is not set; skipping workflow_dispatch of Growth-Circuit/growth-circuit deploy-production.yml."
+            echo "GROWTH_CIRCUIT_DISPATCH_TOKEN2 is not set; skipping workflow_dispatch of Growth-Circuit/growth-circuit deploy-production.yml."
             exit 0
           fi
           curl --fail --silent --show-error \
