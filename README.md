@@ -142,11 +142,11 @@ Example:
 
 `.github/workflows/update-jobs.yml` runs the pipeline once a day and on `workflow_dispatch`. It is set for 01:17 UTC, and GitHub often starts it hours later. `build_dataset.py` rewrites `data/jobs.json` only when the job set or a meaningful job field changed. `generated_at`, `run_date`, and per-job `last_seen` are ignored in that comparison, so a no-op day does not create a commit. The workflow then commits `data/jobs.json` only when that file changed. It never commits `private/`, `inbox/`, or run files.
 
-When `data/jobs.json` was committed, the workflow tries to `workflow_dispatch` `Growth-Circuit/growth-circuit`'s `deploy-production.yml` on `main`. That call uses the repository secret `GROWTH_CIRCUIT_DISPATCH_TOKEN`, because the default `GITHUB_TOKEN` cannot dispatch a workflow in another repo. If the secret is absent, the step logs a skip and the jobs run still succeeds.
+When `data/jobs.json` was committed, or when someone starts the run by hand, the workflow tries to `workflow_dispatch` `Growth-Circuit/growth-circuit`'s `deploy-production.yml` on `main`. That call uses the repository secret `GROWTH_CIRCUIT_DISPATCH_TOKEN2`, because the default `GITHUB_TOKEN` cannot dispatch a workflow in another repo. If the secret is absent, the step logs a skip and the jobs run still succeeds.
 
 The repo owner has to add a repository secret named `TYPESAFE_API_KEY` (Settings -> Secrets and variables -> Actions). Scheduled runs cannot score jobs without it.
 
-To let a jobs-dataset commit redeploy the site, add `GROWTH_CIRCUIT_DISPATCH_TOKEN`: a token that can dispatch workflows on `Growth-Circuit/growth-circuit` (fine-grained: Actions Read and write on that repo). This repo does not store that token.
+To let a jobs-dataset commit redeploy the site, add `GROWTH_CIRCUIT_DISPATCH_TOKEN2`: a token that can dispatch workflows on `Growth-Circuit/growth-circuit` (fine-grained: Actions Read and write on that repo). This repo does not store that token.
 
 The workflow also needs permission to push to the default branch. If branch protection requires a pull request, or Actions is limited to read-only `GITHUB_TOKEN` permissions, the commit step will fail until that is allowed.
 
